@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Store - Cửa Hàng Điện Thoại Hiện Đại</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-6 right-6 z-[100] transform translate-x-[150%] transition-transform duration-300">
+        <div class="bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/10">
+            <i data-lucide="check-circle-2" class="text-green-400"></i>
+            <span id="toast-message" class="font-bold text-sm"></span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <a href="#" onclick="navigateTo('home')" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white transform group-hover:rotate-12 transition-transform">
+                        <i data-lucide="smartphone"></i>
+                    </div>
+                    <span class="text-2xl font-black italic tracking-tighter text-slate-900 uppercase">Phone<span class="text-blue-600">Store</span></span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8 font-bold text-sm text-slate-500">
+                    <a href="#" onclick="navigateTo('home')" class="hover:text-blue-600 transition-colors uppercase tracking-widest">Cửa hàng</a>
+                    <a href="#" onclick="navigateTo('contact')" class="hover:text-blue-600 transition-colors uppercase tracking-widest">Liên hệ</a>
+                    <div id="user-orders-link-container"></div>
+                    <div id="admin-link-container"></div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="relative group hidden lg:block">
+                    <input type="text" id="global-search" placeholder="Tìm kiếm sản phẩm..." 
+                        class="pl-12 pr-6 py-3 bg-slate-100 border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all w-64 font-medium text-sm">
+                    <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+                </div>
+
+                <button onclick="navigateTo('cart')" class="relative p-3 bg-white border border-slate-100 rounded-2xl hover:shadow-lg transition-all group">
+                    <i data-lucide="shopping-bag" class="text-slate-600 group-hover:text-blue-600"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-blue-600 text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-white">0</span>
+                </button>
+
+                <div id="auth-actions" class="flex gap-2">
+                    <!-- Sẽ được cập nhật bằng JS -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="app-content" class="max-w-7xl mx-auto px-4 md:px-6 py-8">
+        <!-- Nội dung sẽ được render tại đây -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-6 text-center space-y-6">
+            <div class="flex items-center justify-center gap-2">
+                <div class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white">
+                    <i data-lucide="smartphone" size="16"></i>
+                </div>
+                <span class="text-xl font-black italic tracking-tighter uppercase">PhoneStore</span>
+            </div>
+            <p class="text-slate-400 font-medium text-sm">© 2024 Phone Store Web App. Học tập và thực hành Frontend.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
